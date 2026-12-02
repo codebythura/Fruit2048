@@ -4,7 +4,6 @@ import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import com.codebythura.fruit2048.data.Direction
 import com.codebythura.fruit2048.data.GameEngine
-import com.codebythura.fruit2048.database.AppDatabase
 import com.codebythura.fruit2048.repository.DataStoreRepository
 import com.codebythura.fruit2048.repository.GameStateRepository
 import com.codebythura.fruit2048.ui.game.GameViewModel
@@ -13,7 +12,6 @@ import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
 import jakarta.inject.Inject
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -45,9 +43,6 @@ class GameViewModelTestWithHilt {
     @Inject
     lateinit var dataStoreRepository: DataStoreRepository
 
-    @Inject
-    lateinit var database : AppDatabase
-
     private lateinit var gameViewModel : GameViewModel
 
     @Before
@@ -60,17 +55,11 @@ class GameViewModelTestWithHilt {
         )
     }
 
-    @After
-    fun tearDown() {
-        database.close()
-    }
-
     @Test
-    fun `start a new game, swipe and check game state and score`() = runTest {
+    fun `start a new game, swipe and check game state and row count`() = runTest {
         gameViewModel.startNewGame()
+        gameViewModel.onSwipe(Direction.LEFT)
         gameViewModel.uiState.test {
-            awaitItem()
-            gameViewModel.onSwipe(Direction.LEFT)
             awaitUntil("Wait undo is enabled") { it.undoEnabled }
             assertTrue(gameStateRepository.getRowCount() > 1)
             cancelAndIgnoreRemainingEvents()
@@ -132,10 +121,10 @@ class GameViewModelTestWithHilt {
     @Test
     fun `onGameOverDialogDismiss persists new score and show new score dialog`() = runTest {
         val newBestScore = 64
-        gameViewModel.startNewGame(clearDialogs = true)
+        gameViewModel.startNewGame()
         (dataStoreRepository as FakeDataStoreRepository).setBestScore(20)
         val gameOverState = gameEngine.gameState.value.copy(isOver = true, score = newBestScore)
-        gameEngine.undo(gameOverState)
+        gameEngine.startGame(gameOverState)
 
         gameViewModel.uiState.test {
             awaitUntil("Game over dialog is shown") { it.isOver }

@@ -111,7 +111,7 @@ class GameViewModel @Inject constructor(
             gameEngine.onSwipe(direction)
             val updatedState = gameEngine.gameState.value
 
-            if (updatedState.gridData != previousState.gridData || updatedState.score != previousState.score) {
+            if (updatedState.gridData != previousState.gridData) {
                 gameStateRepo.saveState(updatedState.toEntity())
             } else if(currentRowCount == 0) {
                 gameStateRepo.deleteAllStates()

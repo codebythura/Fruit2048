@@ -140,7 +140,7 @@ class GameScreenContentTest {
             .assertIsDisplayed()
 
         composeTestRule
-            .onNodeWithTag(activity.getString(R.string.resume_game_button))
+            .onNodeWithTag(activity.getString(R.string.dialog_resume_game_button))
             .assertIsDisplayed()
             .performClick()
 
