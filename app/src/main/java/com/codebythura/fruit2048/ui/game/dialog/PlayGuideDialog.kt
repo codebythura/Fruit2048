@@ -43,7 +43,7 @@ fun PlayGuideDialog(onDismissRequest : () -> Unit) {
                 }
             }
             Button(
-                onClick = {},
+                onClick = onDismissRequest,
                 shape = RoundedCornerShape(AppConsts.defaultCornerRadius),
                 modifier = Modifier.fillMaxWidth(),
             ) {

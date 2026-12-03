@@ -26,6 +26,7 @@ data class GameUIState(
     val score: Int = 0,
     val undoEnabled: Boolean = false,
     val isOver : Boolean = false,
+    val showPlayGuide : Boolean = false,
     val dialogState: GameDialogState = GameDialogState(),
 )
 
@@ -47,12 +48,13 @@ class GameViewModel @Inject constructor(
         _dialogState,
         gameEngine.gameState,
         gameStateRepo.observeRowCount(),
-        dataStoreRepo.observeBestScore(),
-    ) { dialogState, gameState, stateCount, bestScore ->
+        dataStoreRepo.appDataStoreFlow,
+    ) { dialogState, gameState, stateCount, appDataStore ->
         GameUIState(
             tileData = gameState.toTileData(),
             score = gameState.score,
-            bestScore = bestScore,
+            bestScore = appDataStore.bestScore,
+            showPlayGuide = !appDataStore.hasSeenPlayGuide,
             undoEnabled = stateCount > 1,
             isOver = gameState.isOver,
             dialogState = dialogState,
@@ -69,7 +71,6 @@ class GameViewModel @Inject constructor(
         viewModelScope.launch {
             if(gameStateRepo.getRowCount() > 1) {
                 _dialogState.update { it.copy(showResumeGameDialog = true) }
-//                onResumeGameDialogDismiss()
             } else {
                 startNewGame(clearDialogs = false)
             }
@@ -141,6 +142,12 @@ class GameViewModel @Inject constructor(
         viewModelScope.launch {
             _dialogState.update { it.copy(showResumeGameDialog = false) }
             gameStateRepo.onResume()?.let { gameEngine.startGame(it.toEngineState()) }
+        }
+    }
+
+    fun onPlayGuideDialogDismiss() {
+        viewModelScope.launch {
+            dataStoreRepo.markAsPlayGuideShown()
         }
     }
 

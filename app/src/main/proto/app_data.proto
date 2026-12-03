@@ -5,4 +5,5 @@ option java_multiple_files = true;
 
 message AppData {
   int32 best_score = 1;
+  bool has_seen_play_guide = 3;
 }

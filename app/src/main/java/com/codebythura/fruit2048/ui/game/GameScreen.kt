@@ -29,6 +29,7 @@ import com.codebythura.fruit2048.ui.game.components.Board
 import com.codebythura.fruit2048.ui.game.dialog.GameOverDialog
 import com.codebythura.fruit2048.ui.game.dialog.NewBestScoreDialog
 import com.codebythura.fruit2048.ui.game.components.ScoreRow
+import com.codebythura.fruit2048.ui.game.dialog.PlayGuideDialog
 import com.codebythura.fruit2048.ui.game.dialog.RestartConfirmDialog
 import com.codebythura.fruit2048.ui.game.dialog.ResumeGameDialog
 import kotlinx.coroutines.delay
@@ -48,6 +49,7 @@ fun GameScreen(
         onSwipe = viewModel::onSwipe,
         onRestartGame = viewModel::onRestartGame,
         startNewGame = viewModel::startNewGame,
+        onPlayGuideDialogDismiss = viewModel::onPlayGuideDialogDismiss,
         onGameOverDialogDismiss = viewModel::onGameOverDialogDismiss,
         onNewScoreDialogDismiss = viewModel::onNewScoreDialogDismiss,
         onRestartGameDialogDismiss = viewModel::onRestartGameDialogDismiss,
@@ -64,6 +66,7 @@ fun GameScreenContent(
     onUndo: () -> Unit,
     onSwipe: (Direction) -> Unit,
     onRestartGame: () -> Unit,
+    onPlayGuideDialogDismiss: () -> Unit,
     onGameOverDialogDismiss: () -> Unit,
     onNewScoreDialogDismiss: () -> Unit,
     onRestartGameDialogDismiss: () -> Unit,
@@ -76,7 +79,9 @@ fun GameScreenContent(
         score = state.score,
         state = state.dialogState,
         isGameOver = state.isOver,
+        showPlayGuide = state.showPlayGuide,
         startNewGame = startNewGame,
+        onPlayGuideDialogDismiss = onPlayGuideDialogDismiss,
         onGameOverDialogDismiss = onGameOverDialogDismiss,
         onRestartGameDialogDismiss = onRestartGameDialogDismiss,
         onNewScoreDialogDismiss = onNewScoreDialogDismiss,
@@ -134,8 +139,10 @@ private fun GameDialogEffect(
     score: Int,
     bestScore: Int,
     isGameOver: Boolean,
+    showPlayGuide: Boolean,
     state: GameDialogState,
     startNewGame: () -> Unit,
+    onPlayGuideDialogDismiss: () -> Unit,
     onGameOverDialogDismiss: () -> Unit,
     onNewScoreDialogDismiss: () -> Unit,
     onRestartGameDialogDismiss: () -> Unit,
@@ -157,6 +164,20 @@ private fun GameDialogEffect(
             onGameRestart = onGameOverDialogDismiss
         )
     }
+
+    var showPlayGuideDialog by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(showPlayGuide) {
+        if(showPlayGuide) {
+            delay(AppConsts.defaultDuration.milliseconds)
+            showPlayGuideDialog = true
+        } else {
+            showPlayGuideDialog = false
+        }
+    }
+    if(showPlayGuideDialog) {
+        PlayGuideDialog(onDismissRequest = onPlayGuideDialogDismiss)
+    }
+
     if (state.showNewScoreDialog) {
         NewBestScoreDialog(
             bestScore = bestScore,

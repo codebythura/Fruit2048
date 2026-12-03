@@ -6,19 +6,28 @@ import com.codebythura.fruit2048.copy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 interface DataStoreRepository {
-    fun observeBestScore(): Flow<Int>
+    val appDataStoreFlow : Flow<AppData>
+    suspend fun markAsPlayGuideShown()
     suspend fun updateBestScore(newScore: Int) : Boolean
 }
 
-class DataStoreRepositoryImpl @Inject constructor(private val datastore: DataStore<AppData>) :
-    DataStoreRepository {
+class DataStoreRepositoryImpl @Inject constructor(private val datastore: DataStore<AppData>) : DataStoreRepository {
 
-    override fun observeBestScore() = datastore.data.map { it.bestScore }.flowOn(Dispatchers.IO)
+    override val appDataStoreFlow: Flow<AppData> = datastore.data.flowOn(Dispatchers.IO)
+
+    override suspend fun markAsPlayGuideShown() {
+        withContext(Dispatchers.IO) {
+            datastore.updateData { currentData ->
+                currentData.copy {
+                    this.hasSeenPlayGuide = true
+                }
+            }
+        }
+    }
 
     override suspend fun updateBestScore(newScore: Int): Boolean =
         withContext(Dispatchers.IO) {
