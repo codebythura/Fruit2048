@@ -1,6 +1,6 @@
 package com.codebythura.fruit2048.viewmodel
 
-import com.codebythura.fruit2048.di.RepositoryModule
+import com.codebythura.fruit2048.di.GameDataRepoModule
 import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.repository.GameStateRepository
 import dagger.Binds
@@ -13,7 +13,7 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [RepositoryModule::class]
+    replaces = [GameDataRepoModule::class]
 )
 abstract class FakeRepositoryModule {
 

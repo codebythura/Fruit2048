@@ -21,7 +21,7 @@ interface GameDataRepository {
     suspend fun updateBestScore(newScore: Int): Boolean
 }
 
-class DataStoreRepositoryImpl @Inject constructor(private val datastore: DataStore<AppData>) : GameDataRepository {
+class GameDataRepositoryImpl @Inject constructor(private val datastore: DataStore<AppData>) : GameDataRepository {
 
     override val appDataStoreFlow: Flow<GameData> = datastore.data
         .map {

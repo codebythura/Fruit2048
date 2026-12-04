@@ -10,8 +10,8 @@
     <string name="restart">restart</string>
     <string name="game_content">game_content</string>
     <string name="restart_confirm_dialog">Restart confirm dialog</string>
-    <string name="cancel_button">Cancel Button</string>
-    <string name="confirm_button">Confirm Button</string>
+    <string name="dialog_cancel_button">Cancel Button</string>
+    <string name="dialog_confirm_button">Confirm Button</string>
     <string name="game_resume_dialog">Game Resume Dialog</string>
     <string name="dialog_resume_game_button">dialog_resume_game_button</string>
     <string name="dialog_new_game_button">Dialog New Game Button</string>

@@ -56,13 +56,13 @@ fun RestartConfirmDialog(
                     onClick = onDismiss,
                     modifier = Modifier
                         .weight(1f)
-                        .testTag(stringResource(R.string.cancel_button))
+                        .testTag(stringResource(R.string.dialog_cancel_button))
                 )
                 RestartButton(
                     onClick = onConfirm,
                     modifier = Modifier
                         .weight(1f)
-                        .testTag(stringResource(R.string.confirm_button))
+                        .testTag(stringResource(R.string.dialog_confirm_button))
                 )
             }
         }
