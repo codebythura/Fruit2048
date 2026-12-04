@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 
 @HiltAndroidTest
 @RunWith(RobolectricTestRunner::class)
-@Config(application = HiltTestApplication::class)
+@Config(application = HiltTestApplication::class, sdk = [34])
 class GameViewModelTestWithHilt {
 
     @get:Rule(order = 0)
