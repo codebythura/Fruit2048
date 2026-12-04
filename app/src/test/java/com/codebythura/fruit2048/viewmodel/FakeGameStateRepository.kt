@@ -1,12 +1,29 @@
 package com.codebythura.fruit2048.viewmodel
 
 import com.codebythura.fruit2048.database.GameStateEntity
+import com.codebythura.fruit2048.di.GameStateRepoModule
 import com.codebythura.fruit2048.repository.GameStateRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.components.SingletonComponent
+import dagger.hilt.testing.TestInstallIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import javax.inject.Singleton
 
+
+@Module
+@TestInstallIn(
+    components = [SingletonComponent::class],
+    replaces = [GameStateRepoModule::class]
+)
+abstract class FakeGameStateRepoModule {
+    @Binds
+    @Singleton
+    abstract fun bindGameStateRepository(impl: FakeGameStateRepository): GameStateRepository
+}
 
 class FakeGameStateRepository @Inject constructor() : GameStateRepository {
 

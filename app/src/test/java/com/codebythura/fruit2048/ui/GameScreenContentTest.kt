@@ -27,14 +27,58 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 
-@RunWith(AndroidJUnit4::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class GameScreenContentTest {
 
     @get:Rule
     val composeTestRule = createAndroidComposeRule<ComponentActivity>()
     val activity : ComponentActivity by lazy { composeTestRule.activity }
+
+    @Test
+    fun `invoke play guide dialog callbacks`() {
+
+        var playGuideDismissCount = 0
+        val gameUIState = GameUIState(showPlayGuide = true)
+
+        composeTestRule.setContent {
+            GameScreenContent(
+                state = gameUIState,
+                startNewGame = {},
+                onUndo = {},
+                onSwipe = {},
+                onRestartGame = {},
+                onPlayGuideDialogDismiss = { playGuideDismissCount++ },
+                onGameOverDialogDismiss = {},
+                onNewScoreDialogDismiss = {},
+                onRestartGameDialogDismiss = {},
+                onResumeGameDialogDismiss = {},
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+
+        composeTestRule.waitUntil(timeoutMillis = 500) {
+            composeTestRule
+                .onAllNodesWithTag(activity.getString(R.string.play_guide_dialog))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeTestRule
+            .onNodeWithTag(activity.getString(R.string.play_guide_dialog))
+            .assertIsDisplayed()
+
+        composeTestRule
+            .onNodeWithTag(activity.getString(R.string.dialog_ok_button))
+            .assertIsDisplayed()
+            .performClick()
+
+        assertEquals(1,playGuideDismissCount)
+
+    }
 
     @Test
     fun `invoke game over dialog callbacks`() {
@@ -49,6 +93,7 @@ class GameScreenContentTest {
                 onUndo = {},
                 onSwipe = {},
                 onRestartGame = {},
+                onPlayGuideDialogDismiss = {},
                 onGameOverDialogDismiss = { tryAgainCall++ },
                 onNewScoreDialogDismiss = {},
                 onRestartGameDialogDismiss = {},
@@ -89,6 +134,7 @@ class GameScreenContentTest {
                 onUndo = {},
                 onSwipe = {},
                 onRestartGame = {},
+                onPlayGuideDialogDismiss = {},
                 onGameOverDialogDismiss = {},
                 onNewScoreDialogDismiss = { dismissCall++ },
                 onRestartGameDialogDismiss = {},
@@ -125,6 +171,7 @@ class GameScreenContentTest {
                 onUndo = {},
                 onSwipe = {},
                 onRestartGame = {},
+                onPlayGuideDialogDismiss = {},
                 onGameOverDialogDismiss = {},
                 onNewScoreDialogDismiss = {},
                 onRestartGameDialogDismiss = {},
@@ -188,6 +235,7 @@ class GameScreenContentTest {
                 onUndo = {},
                 onSwipe = {},
                 onRestartGame = {},
+                onPlayGuideDialogDismiss = {},
                 onGameOverDialogDismiss = {},
                 onNewScoreDialogDismiss = {},
                 onRestartGameDialogDismiss = { cancelCalls++; stateFlow.value = GameUIState() },
@@ -202,7 +250,7 @@ class GameScreenContentTest {
             .assertIsDisplayed()
 
         composeTestRule
-            .onNodeWithTag(activity.getString(R.string.confirm_button))
+            .onNodeWithTag(activity.getString(R.string.dialog_confirm_button))
             .assertIsDisplayed()
             .performClick()
 
@@ -221,7 +269,7 @@ class GameScreenContentTest {
             .assertIsDisplayed()
 
         composeTestRule
-            .onNodeWithTag(activity.getString(R.string.cancel_button))
+            .onNodeWithTag(activity.getString(R.string.dialog_cancel_button))
             .assertIsDisplayed()
             .performClick()
 
@@ -248,6 +296,7 @@ class GameScreenContentTest {
                 onUndo = { undoCalls++ },
                 onSwipe = { direction -> lastSwipedDirection = direction },
                 onRestartGame = {},
+                onPlayGuideDialogDismiss = {},
                 onGameOverDialogDismiss = {},
                 onNewScoreDialogDismiss = {},
                 onRestartGameDialogDismiss = {},
@@ -292,6 +341,7 @@ class GameScreenContentTest {
                 onUndo = {},
                 onSwipe = {},
                 onRestartGame = {},
+                onPlayGuideDialogDismiss = {},
                 onGameOverDialogDismiss = {},
                 onNewScoreDialogDismiss = {},
                 onRestartGameDialogDismiss = {},

@@ -10,9 +10,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.codebythura.fruit2048.R
 import com.codebythura.fruit2048.data.AppConsts
 
 private val _playGuideSteps = listOf(
@@ -27,6 +30,7 @@ fun PlayGuideDialog(onDismissRequest : () -> Unit) {
     AppDialog(onDismissRequest = onDismissRequest) {
         Column(
             modifier = Modifier
+                .testTag(stringResource(R.string.play_guide_dialog))
                 .fillMaxWidth()
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -43,9 +47,11 @@ fun PlayGuideDialog(onDismissRequest : () -> Unit) {
                 }
             }
             Button(
-                onClick = {},
+                onClick = onDismissRequest,
                 shape = RoundedCornerShape(AppConsts.defaultCornerRadius),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .testTag(stringResource(R.string.dialog_ok_button))
+                    .fillMaxWidth(),
             ) {
                 Text("OK")
             }
