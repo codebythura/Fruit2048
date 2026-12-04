@@ -57,7 +57,7 @@ class GameViewModelTestWithHilt {
 
     @Test
     fun `start a new game with initial state and check show play guide dialog`() = runTest {
-        (gameDataRepository as FakeDataStoreRepository).showPlayGuide()
+        (gameDataRepository as FakeGameDataRepository).showPlayGuide()
         gameViewModel.uiState.test {
             val playGuideShowState = awaitUntil("Wait for play guide show") { it.showPlayGuide }
             assertTrue(playGuideShowState.showPlayGuide)
@@ -135,7 +135,7 @@ class GameViewModelTestWithHilt {
     fun `onGameOverDialogDismiss persists new score and show new score dialog`() = runTest {
         val newBestScore = 64
         gameViewModel.startNewGame()
-        (gameDataRepository as FakeDataStoreRepository).setBestScore(20)
+        (gameDataRepository as FakeGameDataRepository).setBestScore(20)
         val gameOverState = gameEngine.gameState.value.copy(isOver = true, score = newBestScore)
         gameEngine.startGame(gameOverState)
 

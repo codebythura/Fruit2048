@@ -10,21 +10,21 @@ import dagger.hilt.testing.TestInstallIn
 import javax.inject.Singleton
 
 
-@Module
-@TestInstallIn(
-    components = [SingletonComponent::class],
-    replaces = [GameDataRepoModule::class]
-)
-abstract class FakeRepositoryModule {
-
-    @Binds
-    @Singleton
-    abstract fun provideFakeDataStore(fake: FakeDataStoreRepository) : GameDataRepository
-
-    @Binds
-    @Singleton
-    abstract fun provideFakeGameStateRepo(repo: FakeGameStateRepository) : GameStateRepository
-
-
-
-}
+//@Module
+//@TestInstallIn(
+//    components = [SingletonComponent::class],
+//    replaces = [GameDataRepoModule::class]
+//)
+//abstract class FakeRepositoryModule {
+//
+//    @Binds
+//    @Singleton
+//    abstract fun provideFakeDataStore(fake: FakeDataStoreRepository) : GameDataRepository
+//
+//    @Binds
+//    @Singleton
+//    abstract fun provideFakeGameStateRepo(repo: FakeGameStateRepository) : GameStateRepository
+//
+//
+//
+//}
