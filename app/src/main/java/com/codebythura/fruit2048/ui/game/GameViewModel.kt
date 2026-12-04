@@ -7,7 +7,7 @@ import com.codebythura.fruit2048.data.Direction
 import com.codebythura.fruit2048.data.GameEngine
 import com.codebythura.fruit2048.data.TileData
 import com.codebythura.fruit2048.database.toEngineState
-import com.codebythura.fruit2048.repository.DataStoreRepository
+import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.repository.GameStateRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +39,7 @@ data class GameDialogState(
 @HiltViewModel
 class GameViewModel @Inject constructor(
     private val gameStateRepo: GameStateRepository,
-    private val dataStoreRepo: DataStoreRepository,
+    private val dataStoreRepo: GameDataRepository,
     private val gameEngine: GameEngine,
 ) : ViewModel() {
 
@@ -54,7 +54,7 @@ class GameViewModel @Inject constructor(
             tileData = gameState.toTileData(),
             score = gameState.score,
             bestScore = appDataStore.bestScore,
-            showPlayGuide = !appDataStore.hasSeenPlayGuide,
+            showPlayGuide = appDataStore.showPlayGuide,
             undoEnabled = stateCount > 1,
             isOver = gameState.isOver,
             dialogState = dialogState,

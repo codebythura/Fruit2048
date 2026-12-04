@@ -20,4 +20,6 @@
     <string name="game_over_dialog">Game Over Dialog</string>
     <string name="dialog_try_again_button">Dialog Try Again Button</string>
     <string name="title_2048">title_2048</string>
+    <string name="play_guide_dialog">Play Guide Dialog</string>
+    <string name="dialog_ok_button">ok</string>
 </resources>

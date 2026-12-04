@@ -1,7 +1,7 @@
 package com.codebythura.fruit2048.viewmodel
 
 import com.codebythura.fruit2048.di.RepositoryModule
-import com.codebythura.fruit2048.repository.DataStoreRepository
+import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.repository.GameStateRepository
 import dagger.Binds
 import dagger.Module
@@ -19,7 +19,7 @@ abstract class FakeRepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun provideFakeDataStore(fake: FakeDataStoreRepository) : DataStoreRepository
+    abstract fun provideFakeDataStore(fake: FakeDataStoreRepository) : GameDataRepository
 
     @Binds
     @Singleton

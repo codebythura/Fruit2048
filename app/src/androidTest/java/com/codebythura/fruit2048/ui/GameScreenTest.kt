@@ -13,7 +13,7 @@ import com.codebythura.fruit2048.HiltTestActivity
 import com.codebythura.fruit2048.R
 import com.codebythura.fruit2048.data.GameEngine
 import com.codebythura.fruit2048.database.AppDatabase
-import com.codebythura.fruit2048.repository.DataStoreRepository
+import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.ui.game.GameScreen
 import com.codebythura.fruit2048.ui.theme.Fruit2048Theme
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -40,7 +40,7 @@ class GameScreenTest {
     lateinit var database: AppDatabase
 
     @Inject
-    lateinit var dataStoreRepo: DataStoreRepository
+    lateinit var dataStoreRepo: GameDataRepository
 
     @Inject
     lateinit var gameEngine: GameEngine

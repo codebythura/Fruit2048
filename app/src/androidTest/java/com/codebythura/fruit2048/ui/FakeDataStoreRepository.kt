@@ -2,7 +2,7 @@ package com.codebythura.fruit2048.ui
 
 
 import com.codebythura.fruit2048.di.RepositoryModule
-import com.codebythura.fruit2048.repository.DataStoreRepository
+import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.repository.GameStateRepository
 import com.codebythura.fruit2048.repository.GameStateRepositoryImpl
 import dagger.Binds
@@ -24,7 +24,7 @@ abstract class FakeDataStoreModule {
 
     @Binds
     @Singleton
-    abstract fun provideFakeDataStore(fake: FakeDataStoreRepository) : DataStoreRepository
+    abstract fun provideFakeDataStore(fake: FakeDataStoreRepository) : GameDataRepository
 
     @Binds
     @Singleton
@@ -34,7 +34,7 @@ abstract class FakeDataStoreModule {
 
 
 @Singleton
-class FakeDataStoreRepository @Inject constructor() : DataStoreRepository {
+class FakeDataStoreRepository @Inject constructor() : GameDataRepository {
 
     private val bestScoreFlow = MutableStateFlow(0)
 

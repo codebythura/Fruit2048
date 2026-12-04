@@ -6,7 +6,7 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
-import com.codebythura.fruit2048.repository.DataStoreRepository
+import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.repository.DataStoreRepositoryImpl
 import com.codebythura.fruit2048.repository.GameStateRepository
 import com.codebythura.fruit2048.repository.GameStateRepositoryImpl
@@ -21,6 +21,6 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindDataStoreRepository(impl: DataStoreRepositoryImpl): DataStoreRepository
+    abstract fun bindDataStoreRepository(impl: DataStoreRepositoryImpl): GameDataRepository
 
 }

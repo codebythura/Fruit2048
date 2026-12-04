@@ -4,7 +4,7 @@ import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import com.codebythura.fruit2048.data.Direction
 import com.codebythura.fruit2048.data.GameEngine
-import com.codebythura.fruit2048.repository.DataStoreRepository
+import com.codebythura.fruit2048.repository.GameDataRepository
 import com.codebythura.fruit2048.repository.GameStateRepository
 import com.codebythura.fruit2048.ui.game.GameViewModel
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -41,7 +41,7 @@ class GameViewModelTestWithHilt {
     lateinit var gameStateRepository: GameStateRepository
 
     @Inject
-    lateinit var dataStoreRepository: DataStoreRepository
+    lateinit var gameDataRepository: GameDataRepository
 
     private lateinit var gameViewModel : GameViewModel
 
@@ -51,8 +51,21 @@ class GameViewModelTestWithHilt {
         gameViewModel = GameViewModel(
             gameEngine = gameEngine,
             gameStateRepo = gameStateRepository,
-            dataStoreRepo = dataStoreRepository,
+            dataStoreRepo = gameDataRepository,
         )
+    }
+
+    @Test
+    fun `start a new game with initial state and check show play guide dialog`() = runTest {
+        (gameDataRepository as FakeDataStoreRepository).showPlayGuide()
+        gameViewModel.uiState.test {
+            val playGuideShowState = awaitUntil("Wait for play guide show") { it.showPlayGuide }
+            assertTrue(playGuideShowState.showPlayGuide)
+            gameViewModel.onPlayGuideDialogDismiss()
+            val playGuideDismissState = awaitUntil("Wait for play guide dismiss") { !it.showPlayGuide }
+            assertFalse(playGuideDismissState.showPlayGuide)
+        }
+
     }
 
     @Test
@@ -122,7 +135,7 @@ class GameViewModelTestWithHilt {
     fun `onGameOverDialogDismiss persists new score and show new score dialog`() = runTest {
         val newBestScore = 64
         gameViewModel.startNewGame()
-        (dataStoreRepository as FakeDataStoreRepository).setBestScore(20)
+        (gameDataRepository as FakeDataStoreRepository).setBestScore(20)
         val gameOverState = gameEngine.gameState.value.copy(isOver = true, score = newBestScore)
         gameEngine.startGame(gameOverState)
 
