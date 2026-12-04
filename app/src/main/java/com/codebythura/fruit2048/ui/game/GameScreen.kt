@@ -5,13 +5,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -19,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.codebythura.fruit2048.BuildConfig
 import com.codebythura.fruit2048.R
 import com.codebythura.fruit2048.data.AppConsts
 import com.codebythura.fruit2048.data.Direction
@@ -26,9 +31,9 @@ import com.codebythura.fruit2048.data.TileData
 import com.codebythura.fruit2048.ui.game.components.ActionsRow
 import com.codebythura.fruit2048.ui.game.components.AppTitle
 import com.codebythura.fruit2048.ui.game.components.Board
+import com.codebythura.fruit2048.ui.game.components.ScoreRow
 import com.codebythura.fruit2048.ui.game.dialog.GameOverDialog
 import com.codebythura.fruit2048.ui.game.dialog.NewBestScoreDialog
-import com.codebythura.fruit2048.ui.game.components.ScoreRow
 import com.codebythura.fruit2048.ui.game.dialog.PlayGuideDialog
 import com.codebythura.fruit2048.ui.game.dialog.RestartConfirmDialog
 import com.codebythura.fruit2048.ui.game.dialog.ResumeGameDialog
@@ -131,6 +136,13 @@ private fun GameContent(
             onStartNewGame = onStartNewGame
         )
         Board(tileDataList = tileData)
+        Text(
+            text = "v${BuildConfig.VERSION_NAME}",
+            modifier = Modifier
+                .fillMaxSize()
+                .wrapContentSize(Alignment.BottomEnd)
+                .padding(bottom = 12.dp),
+        )
     }
 }
 
